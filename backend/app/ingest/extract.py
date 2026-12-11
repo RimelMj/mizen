@@ -9,6 +9,8 @@ of every page. PDF page numbers are used (not the JORT page numbers).
 """
 
 import argparse
+import collections
+import html
 import json
 import re
 import shutil
@@ -26,6 +28,15 @@ RAW_DIR = ROOT / "data" / "raw"
 OUT_DIR = ROOT / "data" / "extracted"
 HAS_PDFTOTEXT = shutil.which("pdftotext") is not None
 
+# Reading order. The gazette pages have two columns and pdftotext's default mode sometimes
+# mixes them up (Art. 4 before Art. 3 in the French investment law; the end of an article
+# glued to the wrong article in the Arabic ones). Two fixes:
+# - French: "-raw" returns the text in the order the PDF draws it, which is the right order.
+# - Arabic: "-raw" returns the letters in visual order, so the default mode is kept (its
+#   lines are correct) and the lines of each page are re-sorted by position instead:
+#   right column first, since Arabic is read right to left (see extract_in_reading_order).
+PDFTOTEXT_FLAGS = {"fr": ["-raw"]}
+
 # Keep only the first N pages of these documents. The decree's remaining pages are
 # the activity-code annex (tables of codes), which would only add noise to retrieval.
 PAGE_LIMITS = {
@@ -35,8 +46,10 @@ PAGE_LIMITS = {
 
 # Whole lines matching one of these are page headers/footers, not content.
 NOISE_PATTERNS = [
-    re.compile(r"Journal Officiel de la République Tunisienne"),
-    re.compile(r"الرائد الرسمي للجمهورية التونسية"),
+    # The running header has a dash right after the gazette name; requiring it keeps a
+    # sentence that merely mentions the gazette ("ينشر بالرائد الرسمي ...").
+    re.compile(r"Journal Officiel de la République Tunisienne\s*[—–-]"),
+    re.compile(r"الرائد الرسمي للجمهورية التونسية\s*[—–-]"),
     re.compile(r"^\d{1,3}$"),  # lone page numbers
 ]
 
@@ -90,10 +103,10 @@ def detect_language(doc_id: str) -> str:
     return match.group(1) if match else "unknown"
 
 
-def extract_with_pdftotext(path: Path) -> list[str]:
+def extract_with_pdftotext(path: Path, flags: list[str] = ()) -> list[str]:
     """Poppler's pdftotext keeps Arabic word order correct (PyMuPDF scrambles it)."""
     result = subprocess.run(
-        ["pdftotext", "-enc", "UTF-8", str(path), "-"],
+        ["pdftotext", *flags, "-enc", "UTF-8", str(path), "-"],
         capture_output=True,
         text=True,
         encoding="utf-8",
@@ -105,6 +118,75 @@ def extract_with_pdftotext(path: Path) -> list[str]:
     return pages
 
 
+def letters_key(text: str) -> str:
+    """The letters of a line, in alphabetical order: the same line gets the same key whether
+    it comes from pdftotext's logical text or from the visual text of -bbox-layout."""
+    text = unicodedata.normalize("NFKC", text).translate(BIDI_OTHER)
+    return "".join(sorted(ch for ch in text if not ch.isspace()))
+
+
+def layout_lines(path: Path) -> list[tuple[float, list[tuple]]]:
+    """For each page: its width and, for every text line, (letters_key, (x0, y0, x1, y1))."""
+    xml = subprocess.run(
+        ["pdftotext", "-bbox-layout", "-enc", "UTF-8", str(path), "-"],
+        capture_output=True, text=True, encoding="utf-8", check=True,
+    ).stdout
+    pages = []
+    for page in re.finditer(r'<page width="([\d.]+)" height="[\d.]+">(.*?)</page>', xml, re.S):
+        lines = []
+        for line in re.finditer(
+            r'<line xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">(.*?)</line>',
+            page.group(2), re.S,
+        ):
+            words = [html.unescape(w) for w in re.findall(r"<word[^>]*>(.*?)</word>", line.group(5))]
+            lines.append((letters_key("".join(words)), tuple(float(v) for v in line.groups()[:4])))
+        pages.append((float(page.group(1)), lines))
+    return pages
+
+
+def reorder_lines(text: str, width: float, boxes: list[tuple], rtl: bool) -> str:
+    """Re-sort the lines of one page by position. Each line of `text` is matched to its box
+    by its letters, so no text is added, lost or changed, only moved. A line wider than 60%
+    of the page (a title) splits the page into bands; inside a band one column is read
+    before the other (the right one first when rtl), top to bottom."""
+    boxes_by_key = collections.defaultdict(list)
+    for key, box in boxes:
+        boxes_by_key[key].append(box)
+
+    placed, unplaced = [], []
+    for line in text.splitlines():
+        key = letters_key(line)
+        if key and boxes_by_key.get(key):
+            placed.append((line, boxes_by_key[key].pop(0)))
+        elif line.strip():
+            unplaced.append(line)  # no matching box: kept at the end of the page
+
+    middle, ordered, band = width / 2, [], []
+
+    def flush() -> None:
+        right = sorted((i for i in band if (i[1][0] + i[1][2]) / 2 >= middle), key=lambda i: i[1][1])
+        left = sorted((i for i in band if (i[1][0] + i[1][2]) / 2 < middle), key=lambda i: i[1][1])
+        ordered.extend(right + left if rtl else left + right)
+        band.clear()
+
+    for item in sorted(placed, key=lambda i: i[1][1]):
+        if item[1][2] - item[1][0] > 0.6 * width:
+            flush()
+            ordered.append(item)
+        else:
+            band.append(item)
+    flush()
+    return "\n".join([line for line, _ in ordered] + unplaced)
+
+
+def extract_in_reading_order(path: Path, rtl: bool) -> list[str]:
+    pages = extract_with_pdftotext(path)
+    return [
+        reorder_lines(text, width, boxes, rtl)
+        for (width, boxes), text in zip(layout_lines(path), pages)
+    ]
+
+
 def extract_with_pymupdf(path: Path) -> list[str]:
     with pymupdf.open(path) as doc:
         return [page.get_text("text") for page in doc]
@@ -112,7 +194,10 @@ def extract_with_pymupdf(path: Path) -> list[str]:
 
 def extract_pdf(path: Path, language: str) -> list[dict]:
     if HAS_PDFTOTEXT:
-        raw_pages = extract_with_pdftotext(path)
+        if language == "ar":
+            raw_pages = extract_in_reading_order(path, rtl=True)
+        else:
+            raw_pages = extract_with_pdftotext(path, PDFTOTEXT_FLAGS.get(language, []))
     else:
         if language == "ar":
             print(f"  WARNING: {path.name} is Arabic and pdftotext is not installed; "
