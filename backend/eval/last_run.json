@@ -1,0 +1,1286 @@
+{
+  "model": "BAAI/bge-m3",
+  "same_language": false,
+  "k": 5,
+  "summary": {
+    "all": {
+      "questions": 48,
+      "hit@1": 0.812,
+      "hit@3": 0.958,
+      "hit@5": 1.0,
+      "mrr": 0.888
+    },
+    "french": {
+      "questions": 24,
+      "hit@1": 0.792,
+      "hit@3": 0.958,
+      "hit@5": 1.0,
+      "mrr": 0.878
+    },
+    "arabic": {
+      "questions": 24,
+      "hit@1": 0.833,
+      "hit@3": 0.958,
+      "hit@5": 1.0,
+      "mrr": 0.897
+    }
+  },
+  "results": [
+    {
+      "id": "cadres-etrangers-fr",
+      "language": "fr",
+      "question": "Quelle proportion de cadres étrangers une entreprise peut-elle recruter ?",
+      "expected": [
+        {
+          "law": "loi_2016_71",
+          "article": 6
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "loi_2016_71_fr:art6",
+          0.803
+        ],
+        [
+          "loi_2016_71_ar:art6",
+          0.641
+        ],
+        [
+          "loi_2017_8_fr:art1-n69:p1",
+          0.496
+        ]
+      ]
+    },
+    {
+      "id": "cadres-etrangers-ar",
+      "language": "ar",
+      "question": "ما هي نسبة الإطارات الأجنبية التي يمكن للمؤسسة انتدابها؟",
+      "expected": [
+        {
+          "law": "loi_2016_71",
+          "article": 6
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "loi_2016_71_ar:art6",
+          0.726
+        ],
+        [
+          "loi_2016_71_fr:art6",
+          0.628
+        ],
+        [
+          "loi_2017_8_ar:art14:p1",
+          0.518
+        ]
+      ]
+    },
+    {
+      "id": "transfert-capitaux-fr",
+      "language": "fr",
+      "question": "Un investisseur peut-il transférer ses capitaux à l'étranger ?",
+      "expected": [
+        {
+          "law": "loi_2016_71",
+          "article": 9
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "loi_2016_71_fr:art9",
+          0.693
+        ],
+        [
+          "loi_2016_71_ar:art9",
+          0.625
+        ],
+        [
+          "loi_2016_71_fr:art8",
+          0.534
+        ]
+      ]
+    },
+    {
+      "id": "transfert-capitaux-ar",
+      "language": "ar",
+      "question": "هل يحق للمستثمر تحويل أمواله إلى الخارج؟",
+      "expected": [
+        {
+          "law": "loi_2016_71",
+          "article": 9
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "loi_2016_71_ar:art9",
+          0.717
+        ],
+        [
+          "loi_2016_71_fr:art9",
+          0.712
+        ],
+        [
+          "loi_2016_71_ar:art8",
+          0.574
+        ]
+      ]
+    },
+    {
+      "id": "conseil-superieur-fr",
+      "language": "fr",
+      "question": "Qui préside le conseil supérieur de l'investissement ?",
+      "expected": [
+        {
+          "law": "loi_2016_71",
+          "article": 11
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "loi_2016_71_fr:art11",
+          0.726
+        ],
+        [
+          "loi_2016_71_ar:art11",
+          0.663
+        ],
+        [
+          "loi_2016_71_fr:art12",
+          0.65
+        ]
+      ]
+    },
+    {
+      "id": "conseil-superieur-ar",
+      "language": "ar",
+      "question": "من يترأس المجلس الأعلى للاستثمار؟",
+      "expected": [
+        {
+          "law": "loi_2016_71",
+          "article": 11
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "loi_2016_71_ar:art11",
+          0.705
+        ],
+        [
+          "loi_2016_71_fr:art11",
+          0.623
+        ],
+        [
+          "loi_2016_71_ar:art12",
+          0.621
+        ]
+      ]
+    },
+    {
+      "id": "interlocuteur-unique-fr",
+      "language": "fr",
+      "question": "Quel est le rôle de l'Interlocuteur Unique de l'Investisseur ?",
+      "expected": [
+        {
+          "law": "loi_2016_71",
+          "article": 15
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "loi_2016_71_fr:art15",
+          0.676
+        ],
+        [
+          "loi_2016_71_ar:art15",
+          0.626
+        ],
+        [
+          "decret_2017_390_ar:art7",
+          0.506
+        ]
+      ]
+    },
+    {
+      "id": "interlocuteur-unique-ar",
+      "language": "ar",
+      "question": "ما هو دور المخاطب الوحيد للمستثمر؟",
+      "expected": [
+        {
+          "law": "loi_2016_71",
+          "article": 15
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "loi_2016_71_ar:art15",
+          0.672
+        ],
+        [
+          "loi_2016_71_fr:art15",
+          0.581
+        ],
+        [
+          "loi_2016_71_ar:art3",
+          0.489
+        ]
+      ]
+    },
+    {
+      "id": "projets-interet-national-fr",
+      "language": "fr",
+      "question": "Quels avantages reçoivent les projets d'intérêt national ?",
+      "expected": [
+        {
+          "law": "loi_2016_71",
+          "article": 20
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "loi_2016_71_fr:art20",
+          0.677
+        ],
+        [
+          "loi_2016_71_ar:art20",
+          0.581
+        ],
+        [
+          "loi_2017_8_fr:art1-n76",
+          0.505
+        ]
+      ]
+    },
+    {
+      "id": "projets-interet-national-ar",
+      "language": "ar",
+      "question": "ما هي الحوافز التي تنتفع بها المشاريع ذات الأهمية الوطنية؟",
+      "expected": [
+        {
+          "law": "loi_2016_71",
+          "article": 20
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "loi_2016_71_ar:art20",
+          0.689
+        ],
+        [
+          "loi_2016_71_fr:art20",
+          0.662
+        ],
+        [
+          "loi_2016_71_fr:art1",
+          0.527
+        ]
+      ]
+    },
+    {
+      "id": "arbitrage-fr",
+      "language": "fr",
+      "question": "Un litige entre l'État tunisien et un investisseur étranger peut-il aller en arbitrage ?",
+      "expected": [
+        {
+          "law": "loi_2016_71",
+          "article": 24
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "loi_2016_71_fr:art24",
+          0.723
+        ],
+        [
+          "loi_2016_71_ar:art24",
+          0.669
+        ],
+        [
+          "loi_2016_71_fr:art23",
+          0.652
+        ]
+      ]
+    },
+    {
+      "id": "arbitrage-ar",
+      "language": "ar",
+      "question": "هل يمكن عرض نزاع بين الدولة التونسية ومستثمر أجنبي على التحكيم؟",
+      "expected": [
+        {
+          "law": "loi_2016_71",
+          "article": 24
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "loi_2016_71_ar:art24",
+          0.762
+        ],
+        [
+          "loi_2016_71_fr:art24",
+          0.665
+        ],
+        [
+          "loi_2016_71_ar:art23",
+          0.661
+        ]
+      ]
+    },
+    {
+      "id": "entree-en-vigueur-fr",
+      "language": "fr",
+      "question": "À partir de quelle date la loi de l'investissement s'applique-t-elle ?",
+      "expected": [
+        {
+          "law": "loi_2016_71",
+          "article": 26
+        }
+      ],
+      "rank": 2,
+      "top": [
+        [
+          "loi_2016_71_fr:art34",
+          0.695
+        ],
+        [
+          "loi_2016_71_fr:art26",
+          0.688
+        ],
+        [
+          "loi_2016_71_fr:art36",
+          0.671
+        ]
+      ]
+    },
+    {
+      "id": "entree-en-vigueur-ar",
+      "language": "ar",
+      "question": "من أي تاريخ يدخل قانون الاستثمار حيز التطبيق؟",
+      "expected": [
+        {
+          "law": "loi_2016_71",
+          "article": 26
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "loi_2016_71_ar:art26",
+          0.709
+        ],
+        [
+          "loi_2016_71_ar:art36",
+          0.697
+        ],
+        [
+          "loi_2016_71_fr:art26",
+          0.688
+        ]
+      ]
+    },
+    {
+      "id": "definition-investissement-fr",
+      "language": "fr",
+      "question": "Comment la loi définit-elle l'investissement ?",
+      "expected": [
+        {
+          "law": "loi_2016_71",
+          "article": 3
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "loi_2016_71_fr:art3",
+          0.682
+        ],
+        [
+          "loi_2016_71_ar:art3",
+          0.678
+        ],
+        [
+          "loi_2016_71_fr:art2",
+          0.621
+        ]
+      ]
+    },
+    {
+      "id": "definition-investissement-ar",
+      "language": "ar",
+      "question": "كيف يعرّف القانون الاستثمار؟",
+      "expected": [
+        {
+          "law": "loi_2016_71",
+          "article": 3
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "loi_2016_71_ar:art3",
+          0.693
+        ],
+        [
+          "loi_2016_71_fr:art3",
+          0.645
+        ],
+        [
+          "loi_2016_71_ar:art2",
+          0.624
+        ]
+      ]
+    },
+    {
+      "id": "deduction-zones-regionales-fr",
+      "language": "fr",
+      "question": "Pendant combien d'années les bénéfices sont-ils déductibles pour un investissement dans une zone de développement régional ?",
+      "expected": [
+        {
+          "law": "loi_2017_8",
+          "article": 63
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "loi_2017_8_fr:art1-n63",
+          0.676
+        ],
+        [
+          "loi_2017_8_fr:art1-n64",
+          0.673
+        ],
+        [
+          "loi_2017_8_fr:art20:p1",
+          0.64
+        ]
+      ]
+    },
+    {
+      "id": "deduction-zones-regionales-ar",
+      "language": "ar",
+      "question": "ما هي مدة طرح الأرباح المتأتية من الاستثمار في مناطق التنمية الجهوية؟",
+      "expected": [
+        {
+          "law": "loi_2017_8",
+          "article": 63
+        }
+      ],
+      "rank": 2,
+      "top": [
+        [
+          "loi_2017_8_ar:art20",
+          0.591
+        ],
+        [
+          "loi_2017_8_ar:art1-n63",
+          0.587
+        ],
+        [
+          "loi_2017_8_fr:art20:p1",
+          0.585
+        ]
+      ]
+    },
+    {
+      "id": "operations-exportation-fr",
+      "language": "fr",
+      "question": "Quelles opérations sont considérées comme des opérations d'exportation ?",
+      "expected": [
+        {
+          "law": "loi_2017_8",
+          "article": 68
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "loi_2017_8_fr:art1-n68",
+          0.693
+        ],
+        [
+          "loi_2017_8_ar:art1-n68",
+          0.691
+        ],
+        [
+          "loi_2017_8_fr:art1-n69:p1",
+          0.553
+        ]
+      ]
+    },
+    {
+      "id": "operations-exportation-ar",
+      "language": "ar",
+      "question": "ما هي العمليات التي تعتبر عمليات تصدير؟",
+      "expected": [
+        {
+          "law": "loi_2017_8",
+          "article": 68
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "loi_2017_8_ar:art1-n68",
+          0.714
+        ],
+        [
+          "loi_2017_8_fr:art1-n68",
+          0.655
+        ],
+        [
+          "loi_2017_8_fr:art1-n69:p1",
+          0.53
+        ]
+      ]
+    },
+    {
+      "id": "totalement-exportatrices-fr",
+      "language": "fr",
+      "question": "Quelles entreprises sont considérées comme totalement exportatrices ?",
+      "expected": [
+        {
+          "law": "loi_2017_8",
+          "article": 69
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "loi_2017_8_fr:art1-n69:p1",
+          0.684
+        ],
+        [
+          "loi_2017_8_ar:art1-n69",
+          0.613
+        ],
+        [
+          "loi_2017_8_fr:art14:p1",
+          0.603
+        ]
+      ]
+    },
+    {
+      "id": "totalement-exportatrices-ar",
+      "language": "ar",
+      "question": "ما هي المؤسسات التي تعتبر مصدرة كليا؟",
+      "expected": [
+        {
+          "law": "loi_2017_8",
+          "article": 69
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "loi_2017_8_ar:art1-n69",
+          0.677
+        ],
+        [
+          "loi_2017_8_ar:art14:p1",
+          0.489
+        ],
+        [
+          "loi_2017_8_ar:art12",
+          0.44
+        ]
+      ]
+    },
+    {
+      "id": "rapport-annuel-fr",
+      "language": "fr",
+      "question": "Que contient le rapport annuel du ministère des finances sur les avantages fiscaux ?",
+      "expected": [
+        {
+          "law": "loi_2017_8",
+          "article": 18
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "loi_2017_8_fr:art18",
+          0.77
+        ],
+        [
+          "loi_2017_8_ar:art18",
+          0.64
+        ],
+        [
+          "loi_2017_8_fr:art1",
+          0.613
+        ]
+      ]
+    },
+    {
+      "id": "rapport-annuel-ar",
+      "language": "ar",
+      "question": "ما هي المعطيات التي يتضمنها التقرير السنوي للوزارة المكلفة بالمالية؟",
+      "expected": [
+        {
+          "law": "loi_2017_8",
+          "article": 18
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "loi_2017_8_fr:art18",
+          0.669
+        ],
+        [
+          "loi_2017_8_ar:art18",
+          0.661
+        ],
+        [
+          "decret_2017_390_ar:art14",
+          0.486
+        ]
+      ]
+    },
+    {
+      "id": "duree-unite-fr",
+      "language": "fr",
+      "question": "Quelle est la durée des travaux de l'unité de gestion par objectifs ?",
+      "expected": [
+        {
+          "law": "decret_2017_390",
+          "article": 4
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "decret_2017_390_fr:art4:p1",
+          0.743
+        ],
+        [
+          "decret_2017_390_fr:art5",
+          0.687
+        ],
+        [
+          "decret_2017_390_ar:art4",
+          0.674
+        ]
+      ]
+    },
+    {
+      "id": "duree-unite-ar",
+      "language": "ar",
+      "question": "ما هي مدة إنجاز نشاط وحدة التصرف حسب الأهداف؟",
+      "expected": [
+        {
+          "law": "decret_2017_390",
+          "article": 4
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "decret_2017_390_ar:art4",
+          0.753
+        ],
+        [
+          "decret_2017_390_fr:art4:p1",
+          0.68
+        ],
+        [
+          "decret_2017_390_ar:art5",
+          0.679
+        ]
+      ]
+    },
+    {
+      "id": "maj-nomenclature-fr",
+      "language": "fr",
+      "question": "Qui élabore les textes d'actualisation de la nomenclature d'activités tunisienne ?",
+      "expected": [
+        {
+          "law": "decret_2017_390",
+          "article": 13
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "decret_2017_390_fr:art13",
+          0.761
+        ],
+        [
+          "decret_2017_390_fr:art12",
+          0.714
+        ],
+        [
+          "decret_2017_390_fr:art9",
+          0.713
+        ]
+      ]
+    },
+    {
+      "id": "maj-nomenclature-ar",
+      "language": "ar",
+      "question": "من يعد النصوص الترتيبية الخاصة بتحيين التصنيفة التونسية للأنشطة؟",
+      "expected": [
+        {
+          "law": "decret_2017_390",
+          "article": 13
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "decret_2017_390_ar:art13",
+          0.675
+        ],
+        [
+          "decret_2017_390_ar:art11",
+          0.63
+        ],
+        [
+          "decret_2017_390_ar:art9",
+          0.624
+        ]
+      ]
+    },
+    {
+      "id": "hard-expropriation-fr",
+      "language": "fr",
+      "question": "L'État peut-il me reprendre de force mon terrain d'investissement, et à quelles conditions ?",
+      "expected": [
+        {
+          "law": "loi_2016_71",
+          "article": 8
+        }
+      ],
+      "rank": 2,
+      "top": [
+        [
+          "loi_2016_71_ar:art21",
+          0.577
+        ],
+        [
+          "loi_2016_71_fr:art8",
+          0.566
+        ],
+        [
+          "loi_2016_71_fr:art5",
+          0.559
+        ]
+      ]
+    },
+    {
+      "id": "hard-expropriation-ar",
+      "language": "ar",
+      "question": "هل يجوز للدولة أن تستولي على ممتلكاتي الاستثمارية وهل أحصل على مقابل؟",
+      "expected": [
+        {
+          "law": "loi_2016_71",
+          "article": 8
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "loi_2016_71_fr:art8",
+          0.615
+        ],
+        [
+          "loi_2016_71_ar:art8",
+          0.6
+        ],
+        [
+          "loi_2016_71_fr:art5",
+          0.584
+        ]
+      ]
+    },
+    {
+      "id": "hard-traitement-etranger-fr",
+      "language": "fr",
+      "question": "Un étranger qui investit en Tunisie a-t-il les mêmes droits qu'un Tunisien ?",
+      "expected": [
+        {
+          "law": "loi_2016_71",
+          "article": 7
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "loi_2016_71_fr:art7",
+          0.735
+        ],
+        [
+          "loi_2016_71_ar:art7",
+          0.684
+        ],
+        [
+          "loi_2016_71_fr:art9",
+          0.673
+        ]
+      ]
+    },
+    {
+      "id": "hard-traitement-etranger-ar",
+      "language": "ar",
+      "question": "هل يتمتع الأجنبي الذي يستثمر في تونس بنفس حقوق التونسي؟",
+      "expected": [
+        {
+          "law": "loi_2016_71",
+          "article": 7
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "loi_2016_71_ar:art7",
+          0.712
+        ],
+        [
+          "loi_2016_71_fr:art7",
+          0.678
+        ],
+        [
+          "loi_2016_71_ar:art9",
+          0.628
+        ]
+      ]
+    },
+    {
+      "id": "hard-projet-non-demarre-fr",
+      "language": "fr",
+      "question": "Que se passe-t-il si je ne démarre pas mon projet plus d'un an après avoir déposé mon dossier ?",
+      "expected": [
+        {
+          "law": "loi_2016_71",
+          "article": 21
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "loi_2016_71_fr:art21",
+          0.59
+        ],
+        [
+          "decret_2017_390_ar:art4",
+          0.569
+        ],
+        [
+          "loi_2016_71_fr:art4",
+          0.567
+        ]
+      ]
+    },
+    {
+      "id": "hard-projet-non-demarre-ar",
+      "language": "ar",
+      "question": "ماذا يحدث إذا لم أنطلق في إنجاز مشروعي بعد مرور أكثر من سنة على إيداع ملفي؟",
+      "expected": [
+        {
+          "law": "loi_2016_71",
+          "article": 21
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "loi_2016_71_fr:art21",
+          0.56
+        ],
+        [
+          "decret_2017_390_ar:art4",
+          0.557
+        ],
+        [
+          "decret_2017_390_fr:art4:p1",
+          0.545
+        ]
+      ]
+    },
+    {
+      "id": "hard-supplement-retard-fr",
+      "language": "fr",
+      "question": "Quel supplément doit payer une entreprise qui rembourse en retard les aides reçues ?",
+      "expected": [
+        {
+          "law": "loi_2016_71",
+          "article": 22
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "loi_2016_71_fr:art22",
+          0.599
+        ],
+        [
+          "loi_2016_71_ar:art22",
+          0.58
+        ],
+        [
+          "loi_2017_8_fr:art1-n77:p8",
+          0.517
+        ]
+      ]
+    },
+    {
+      "id": "hard-supplement-retard-ar",
+      "language": "ar",
+      "question": "ما الذي تدفعه المؤسسة زيادة على المبلغ إذا تأخرت في إرجاع المنح التي تلقتها؟",
+      "expected": [
+        {
+          "law": "loi_2016_71",
+          "article": 22
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "loi_2016_71_ar:art22",
+          0.598
+        ],
+        [
+          "loi_2016_71_fr:art22",
+          0.572
+        ],
+        [
+          "loi_2016_71_ar:art21",
+          0.528
+        ]
+      ]
+    },
+    {
+      "id": "hard-un-seul-recours-fr",
+      "language": "fr",
+      "question": "Si j'ai déjà porté mon litige devant un tribunal, puis-je ensuite aller devant un arbitre ?",
+      "expected": [
+        {
+          "law": "loi_2016_71",
+          "article": 25
+        }
+      ],
+      "rank": 3,
+      "top": [
+        [
+          "loi_2016_71_fr:art24",
+          0.582
+        ],
+        [
+          "loi_2016_71_ar:art24",
+          0.543
+        ],
+        [
+          "loi_2016_71_fr:art25",
+          0.543
+        ]
+      ]
+    },
+    {
+      "id": "hard-un-seul-recours-ar",
+      "language": "ar",
+      "question": "إذا رفعت نزاعي أمام المحكمة، هل يمكنني بعد ذلك اللجوء إلى هيئة تحكيم؟",
+      "expected": [
+        {
+          "law": "loi_2016_71",
+          "article": 25
+        }
+      ],
+      "rank": 2,
+      "top": [
+        [
+          "loi_2016_71_ar:art24",
+          0.614
+        ],
+        [
+          "loi_2016_71_ar:art25",
+          0.56
+        ],
+        [
+          "loi_2016_71_fr:art24",
+          0.536
+        ]
+      ]
+    },
+    {
+      "id": "hard-materiel-militaire-fr",
+      "language": "fr",
+      "question": "Faut-il une permission de l'administration pour fabriquer du matériel militaire ?",
+      "expected": [
+        {
+          "law": "loi_2016_71",
+          "article": 35
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "loi_2016_71_fr:art35",
+          0.622
+        ],
+        [
+          "loi_2016_71_ar:art35",
+          0.594
+        ],
+        [
+          "loi_2016_71_fr:art4",
+          0.52
+        ]
+      ]
+    },
+    {
+      "id": "hard-materiel-militaire-ar",
+      "language": "ar",
+      "question": "هل أحتاج إلى إذن من الإدارة لإنتاج العتاد العسكري؟",
+      "expected": [
+        {
+          "law": "loi_2016_71",
+          "article": 35
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "loi_2016_71_fr:art35",
+          0.608
+        ],
+        [
+          "loi_2016_71_ar:art35",
+          0.601
+        ],
+        [
+          "loi_2016_71_fr:art4",
+          0.524
+        ]
+      ]
+    },
+    {
+      "id": "hard-pollution-salaries-fr",
+      "language": "fr",
+      "question": "Mon entreprise doit-elle se soucier de la pollution et des droits des salariés ?",
+      "expected": [
+        {
+          "law": "loi_2016_71",
+          "article": 10
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "loi_2016_71_ar:art10",
+          0.549
+        ],
+        [
+          "loi_2017_8_fr:art21",
+          0.534
+        ],
+        [
+          "loi_2016_71_fr:art10",
+          0.523
+        ]
+      ]
+    },
+    {
+      "id": "hard-pollution-salaries-ar",
+      "language": "ar",
+      "question": "هل يتعين على مؤسستي مراعاة التلوث وحقوق الأجراء؟",
+      "expected": [
+        {
+          "law": "loi_2016_71",
+          "article": 10
+        }
+      ],
+      "rank": 5,
+      "top": [
+        [
+          "loi_2017_8_fr:art21",
+          0.538
+        ],
+        [
+          "loi_2017_8_ar:art21",
+          0.535
+        ],
+        [
+          "loi_2017_8_ar:art14:p1",
+          0.532
+        ]
+      ]
+    },
+    {
+      "id": "hard-fonds-jeunes-pousses-fr",
+      "language": "fr",
+      "question": "J'ai de l'argent à placer dans un fonds qui finance des jeunes entreprises : puis-je payer moins d'impôt ?",
+      "expected": [
+        {
+          "law": "loi_2017_8",
+          "article": 77
+        }
+      ],
+      "rank": 2,
+      "top": [
+        [
+          "loi_2017_8_fr:art1-n76",
+          0.594
+        ],
+        [
+          "loi_2017_8_fr:art1-n77:p4",
+          0.576
+        ],
+        [
+          "loi_2017_8_fr:art1-n77:p1",
+          0.571
+        ]
+      ]
+    },
+    {
+      "id": "hard-fonds-jeunes-pousses-ar",
+      "language": "ar",
+      "question": "أريد توظيف أموالي في صندوق يموّل المؤسسات الناشئة، فهل أدفع ضريبة أقل؟",
+      "expected": [
+        {
+          "law": "loi_2017_8",
+          "article": 77
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "loi_2017_8_ar:art1-n77:p1",
+          0.564
+        ],
+        [
+          "loi_2017_8_ar:art1-n76",
+          0.561
+        ],
+        [
+          "loi_2017_8_ar:art1-n77:p3",
+          0.557
+        ]
+      ]
+    },
+    {
+      "id": "hard-societes-deja-installees-fr",
+      "language": "fr",
+      "question": "Les sociétés déjà en activité avant la réforme fiscale de 2017 perdent-elles leurs exonérations ?",
+      "expected": [
+        {
+          "law": "loi_2017_8",
+          "article": 19
+        },
+        {
+          "law": "loi_2017_8",
+          "article": 20
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "loi_2017_8_fr:art19:p1",
+          0.651
+        ],
+        [
+          "loi_2017_8_fr:art21",
+          0.645
+        ],
+        [
+          "loi_2017_8_fr:art1-n63",
+          0.61
+        ]
+      ]
+    },
+    {
+      "id": "hard-societes-deja-installees-ar",
+      "language": "ar",
+      "question": "هل تفقد الشركات التي كانت تنشط قبل الإصلاح الجبائي لسنة 2017 إعفاءاتها؟",
+      "expected": [
+        {
+          "law": "loi_2017_8",
+          "article": 19
+        },
+        {
+          "law": "loi_2017_8",
+          "article": 20
+        }
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "loi_2017_8_ar:art20",
+          0.619
+        ],
+        [
+          "loi_2017_8_ar:art15:p4",
+          0.615
+        ],
+        [
+          "loi_2017_8_ar:art21",
+          0.613
+        ]
+      ]
+    },
+    {
+      "id": "hard-postes-unite-fr",
+      "language": "fr",
+      "question": "Quels postes de direction comprend l'équipe chargée de réformer les licences d'activité ?",
+      "expected": [
+        {
+          "law": "decret_2017_390",
+          "article": 6
+        }
+      ],
+      "rank": 4,
+      "top": [
+        [
+          "decret_2017_390_fr:art4:p2",
+          0.582
+        ],
+        [
+          "decret_2017_390_fr:art3:p2",
+          0.574
+        ],
+        [
+          "decret_2017_390_fr:art3:p1",
+          0.571
+        ]
+      ]
+    },
+    {
+      "id": "hard-postes-unite-ar",
+      "language": "ar",
+      "question": "ما هي الخطط الوظيفية التي تضمها الوحدة المكلفة بمراجعة رخص النشاط؟",
+      "expected": [
+        {
+          "law": "decret_2017_390",
+          "article": 6
+        }
+      ],
+      "rank": 3,
+      "top": [
+        [
+          "decret_2017_390_fr:art3:p2",
+          0.666
+        ],
+        [
+          "decret_2017_390_fr:art4:p2",
+          0.663
+        ],
+        [
+          "decret_2017_390_ar:art6",
+          0.629
+        ]
+      ]
+    }
+  ]
+}
