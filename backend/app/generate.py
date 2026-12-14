@@ -23,11 +23,20 @@ load_dotenv(Path(__file__).resolve().parents[2] / ".env")
 # Which language model writes the answer. Set in .env:
 #   MIZEN_LLM_PROVIDER=xai          (Grok, needs XAI_API_KEY)      <- default
 #   MIZEN_LLM_PROVIDER=anthropic    (Claude, needs ANTHROPIC_API_KEY)
+#   MIZEN_LLM_PROVIDER=groq         (open models on Groq, needs GROQ_API_KEY)
 # MIZEN_LLM_MODEL overrides the default model name of the provider.
 PROVIDER = os.getenv("MIZEN_LLM_PROVIDER", "xai").lower()
-DEFAULT_LLM_MODELS = {"xai": "grok-4-1-fast", "anthropic": "claude-sonnet-5-5"}
+DEFAULT_LLM_MODELS = {
+    "xai": "grok-4-1-fast",
+    "anthropic": "claude-sonnet-5-5",
+    "groq": "openai/gpt-oss-120b",
+}
 LLM_MODEL = os.getenv("MIZEN_LLM_MODEL", DEFAULT_LLM_MODELS.get(PROVIDER, ""))
-XAI_BASE_URL = "https://api.x.ai/v1"
+# providers that speak the OpenAI protocol: name -> (base URL, env var holding the key)
+OPENAI_COMPATIBLE = {
+    "xai": ("https://api.x.ai/v1", "XAI_API_KEY"),
+    "groq": ("https://api.groq.com/openai/v1", "GROQ_API_KEY"),
+}
 MAX_ANSWER_TOKENS = 1000
 
 SYSTEM_PROMPT = """You are Mizen, an assistant that answers questions about Tunisian investment law.
@@ -91,12 +100,13 @@ def answer_question(client, model, llm, question: str, k: int = 5, language: str
 def make_llm():
     """Returns a function llm(system, user) -> answer text, for the provider chosen in .env.
     Only this function knows which provider is used; the rest of the project does not."""
-    if PROVIDER == "xai":
-        key = os.getenv("XAI_API_KEY")
+    if PROVIDER in OPENAI_COMPATIBLE:
+        base_url, key_name = OPENAI_COMPATIBLE[PROVIDER]
+        key = os.getenv(key_name)
         if not key:
-            sys.exit("XAI_API_KEY is missing. Add it to the .env file at the repo root (never commit it).")
-        from openai import OpenAI  # xAI's API speaks the OpenAI protocol
-        client = OpenAI(api_key=key, base_url=XAI_BASE_URL)
+            sys.exit(f"{key_name} is missing. Add it to the .env file at the repo root (never commit it).")
+        from openai import OpenAI  # xAI and Groq both speak the OpenAI protocol
+        client = OpenAI(api_key=key, base_url=base_url)
 
         def llm(system: str, user: str) -> str:
             response = client.chat.completions.create(
@@ -120,7 +130,7 @@ def make_llm():
             return "".join(block.text for block in response.content if block.type == "text")
         return llm
 
-    sys.exit(f"Unknown MIZEN_LLM_PROVIDER '{PROVIDER}'. Use 'xai' or 'anthropic'.")
+    sys.exit(f"Unknown MIZEN_LLM_PROVIDER '{PROVIDER}'. Use 'xai', 'groq' or 'anthropic'.")
 
 
 def main() -> None:
