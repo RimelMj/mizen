@@ -1,0 +1,23 @@
+:root {
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --ink: #1d2733;
+  --muted: #667085;
+  --line: #e3ded3;
+  --accent: #b5391b;      /* terracotta */
+  --accent-soft: #fbece7;
+  --focus: #1f6feb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, 'Segoe UI', 'Noto Sans Arabic', Tahoma, sans-serif;
+  line-height: 1.6;
+}
+
+button, textarea { font: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }

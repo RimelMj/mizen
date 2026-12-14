@@ -1,0 +1,132 @@
+<main class="page">
+  <header class="header">
+    <h1>Mizen <span class="tag">مِيزان</span></h1>
+    <p class="subtitle">
+      Posez une question sur le droit tunisien de l'investissement, en français ou en arabe.
+      Chaque réponse cite les articles de loi dont elle provient.
+    </p>
+  </header>
+
+  <form class="ask" (ngSubmit)="ask()">
+    <textarea
+      name="question"
+      dir="auto"
+      rows="3"
+      maxlength="500"
+      placeholder="Votre question… / سؤالك…"
+      [ngModel]="question()"
+      (ngModelChange)="question.set($event)"
+      (keydown.enter)="onEnter($event)"
+      aria-label="Votre question"
+    ></textarea>
+    <div class="ask-row">
+      <span class="hint">Entrée pour envoyer · Maj+Entrée pour un retour à la ligne</span>
+      <button type="submit" [disabled]="!canAsk()">{{ loading() ? 'Recherche…' : 'Demander' }}</button>
+    </div>
+  </form>
+
+  @if (!asked()) {
+    <section class="examples" aria-label="Exemples de questions">
+      @for (example of examples; track example.label) {
+        <button type="button" class="chip" dir="auto" (click)="ask(example.question)">{{ example.label }}</button>
+      }
+    </section>
+  }
+
+  @if (error(); as message) {
+    <p class="error" role="alert">{{ message }}</p>
+  }
+
+  @if (loading()) {
+    <p class="loading" role="status">Recherche dans les articles et rédaction de la réponse…</p>
+  }
+
+  @if (asked() && !loading() && !error()) {
+    <section class="result">
+      <p class="asked" dir="auto">{{ asked() }}</p>
+
+      @if (noAnswer()) {
+        <p class="no-answer">Aucun article pertinent n'a été trouvé pour cette question.</p>
+      } @else {
+        <article class="answer" dir="auto" aria-live="polite">
+          @for (block of answer(); track $index) {
+            @if (block.kind === 'item') {
+              <p class="item">
+                <span class="bullet" aria-hidden="true">•</span>
+                <span class="item-text">
+                  @for (part of block.inlines; track $index) {
+                    @switch (part.kind) {
+                      @case ('cite') {
+                        <button type="button" class="cite" (click)="goToSource(part.number)">{{ part.number }}</button>
+                      }
+                      @case ('bold') {
+                        <strong>{{ part.text }}</strong>
+                      }
+                      @case ('italic') {
+                        <em>{{ part.text }}</em>
+                      }
+                      @default {
+                        {{ part.text }}
+                      }
+                    }
+                  }
+                </span>
+              </p>
+            } @else {
+              <p>
+                @for (part of block.inlines; track $index) {
+                  @switch (part.kind) {
+                    @case ('cite') {
+                      <button type="button" class="cite" (click)="goToSource(part.number)">{{ part.number }}</button>
+                    }
+                    @case ('bold') {
+                      <strong>{{ part.text }}</strong>
+                    }
+                    @case ('italic') {
+                      <em>{{ part.text }}</em>
+                    }
+                    @default {
+                      {{ part.text }}
+                    }
+                  }
+                }
+              </p>
+            }
+          }
+        </article>
+      }
+
+      @if (cited().length) {
+        <h2>Articles cités</h2>
+        @for (source of cited(); track source.number) {
+          <ng-container *ngTemplateOutlet="card; context: { source: source }" />
+        }
+      }
+      @if (others().length) {
+        <h2 class="muted">Autres articles consultés</h2>
+        @for (source of others(); track source.number) {
+          <ng-container *ngTemplateOutlet="card; context: { source: source }" />
+        }
+      }
+
+      <p class="disclaimer">
+        Information juridique issue de textes publics, pas un conseil juridique. Vérifiez toujours le texte officiel
+        (JORT).
+      </p>
+    </section>
+  }
+</main>
+
+<ng-template #card let-source="source">
+  <details class="source" [class.highlight]="highlighted() === source.number" [id]="'source-' + source.number">
+    <summary>
+      <span class="number">{{ source.number }}</span>
+      <span class="reference" dir="auto">{{ source.reference }}</span>
+      <span class="meta">{{ languageName(source) }} · {{ source.score }}</span>
+    </summary>
+    @if (source.section) {
+      <p class="section" dir="auto">{{ source.section }}</p>
+    }
+    <p class="source-text" [attr.dir]="source.language === 'ar' ? 'rtl' : 'ltr'">{{ source.text }}</p>
+  </details>
+</ng-template>
