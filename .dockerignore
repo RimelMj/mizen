@@ -1,0 +1,11 @@
+.git
+**/.venv
+**/.env
+**/__pycache__
+**/node_modules
+data/raw
+data/chunks.jsonl
+data/unused
+qdrant_storage
+frontend/dist
+frontend/.angular

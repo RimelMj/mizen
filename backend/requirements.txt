@@ -1,0 +1,11 @@
+# Direct dependencies of the backend. torch is NOT listed: the Dockerfile installs the
+# CPU-only build first, and sentence-transformers then reuses it.
+fastapi==0.167.0
+uvicorn==0.56.0
+pydantic==2.14.4
+python-dotenv==1.2.4
+qdrant-client==1.20.0
+sentence-transformers==6.3.0
+openai==3.66.0
+anthropic
+pymupdf==2.2
