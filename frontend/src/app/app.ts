@@ -5,16 +5,25 @@ import { FormsModule } from '@angular/forms';
 
 import { AskService } from './ask.service';
 import { Block, parseAnswer } from './answer-format';
+import { HeroArt } from './hero-art';
+import { Icon, IconName } from './icon';
 import { Source } from './models';
 
 interface Example {
   label: string;
   question: string;
+  icon: IconName;
+}
+
+interface Feature {
+  icon: IconName;
+  title: string;
+  text: string;
 }
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule, NgTemplateOutlet],
+  imports: [FormsModule, NgTemplateOutlet, Icon, HeroArt],
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
@@ -22,10 +31,28 @@ export class App {
   private readonly asker = inject(AskService);
 
   protected readonly examples: Example[] = [
-    { label: 'Cadres étrangers', question: 'Quelle proportion de cadres étrangers une entreprise peut-elle recruter ?' },
-    { label: 'Transfert de capitaux', question: "Un investisseur étranger peut-il transférer ses capitaux à l'étranger ?" },
-    { label: 'التحكيم', question: 'هل يمكن اللجوء إلى التحكيم عند وجود نزاع مع الدولة؟' },
-    { label: 'الحوافز الجبائية', question: 'ما هي الحوافز الجبائية للمؤسسات المصدرة كليا؟' },
+    {
+      label: 'Cadres étrangers',
+      question: 'Quelle proportion de cadres étrangers une entreprise peut-elle recruter ?',
+      icon: 'users',
+    },
+    {
+      label: 'Transfert de capitaux',
+      question: "Un investisseur étranger peut-il transférer ses capitaux à l'étranger ?",
+      icon: 'transfer',
+    },
+    { label: 'التحكيم', question: 'هل يمكن اللجوء إلى التحكيم عند وجود نزاع مع الدولة؟', icon: 'gavel' },
+    { label: 'الحوافز الجبائية', question: 'ما هي الحوافز الجبائية للمؤسسات المصدرة كليا؟', icon: 'percent' },
+  ];
+
+  protected readonly features: Feature[] = [
+    {
+      icon: 'document',
+      title: 'Textes officiels',
+      text: "Loi de l'investissement 2016-71, loi 2017-8 sur les avantages fiscaux et décret 2017-390.",
+    },
+    { icon: 'globe', title: 'Français et arabe', text: 'Posez votre question dans la langue de votre choix.' },
+    { icon: 'check', title: 'Réponses sourcées', text: "Chaque affirmation renvoie à l'article de loi exact." },
   ];
 
   protected readonly question = signal('');

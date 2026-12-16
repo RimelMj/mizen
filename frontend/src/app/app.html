@@ -1,11 +1,28 @@
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/" aria-label="Mizen, accueil">
+      <span class="brand-mark"><app-icon name="scale" /></span>
+      <span class="brand-name">Mizen</span>
+      <span class="brand-ar" lang="ar">مِيزان</span>
+    </a>
+    <span class="topbar-pill"><app-icon name="trending" /> Droit tunisien de l'investissement</span>
+  </div>
+</header>
+
 <main class="page">
-  <header class="header">
-    <h1>Mizen <span class="tag">مِيزان</span></h1>
-    <p class="subtitle">
-      Posez une question sur le droit tunisien de l'investissement, en français ou en arabe.
-      Chaque réponse cite les articles de loi dont elle provient.
-    </p>
-  </header>
+  <section class="hero" [class.compact]="asked()">
+    <div class="hero-text">
+      <p class="eyebrow"><app-icon name="globe" /> Assistant juridique · Français · العربية</p>
+      <h1>Investir en Tunisie,<br /><span class="accent">la loi à portée de question.</span></h1>
+      <p class="subtitle">
+        Posez une question sur le droit tunisien de l'investissement, en français ou en arabe.
+        Chaque réponse cite les articles de loi dont elle provient.
+      </p>
+    </div>
+    @if (!asked()) {
+      <app-hero-art class="hero-art" />
+    }
+  </section>
 
   <form class="ask" (ngSubmit)="ask()">
     <textarea
@@ -21,24 +38,51 @@
     ></textarea>
     <div class="ask-row">
       <span class="hint">Entrée pour envoyer · Maj+Entrée pour un retour à la ligne</span>
-      <button type="submit" [disabled]="!canAsk()">{{ loading() ? 'Recherche…' : 'Demander' }}</button>
+      <button type="submit" [disabled]="!canAsk()">
+        {{ loading() ? 'Recherche…' : 'Demander' }}
+        @if (!loading()) {
+          <app-icon name="arrow" />
+        }
+      </button>
     </div>
   </form>
 
   @if (!asked()) {
-    <section class="examples" aria-label="Exemples de questions">
-      @for (example of examples; track example.label) {
-        <button type="button" class="chip" dir="auto" (click)="ask(example.question)">{{ example.label }}</button>
+    <section class="examples" aria-labelledby="examples-title">
+      <h2 id="examples-title" class="section-title">Questions fréquentes</h2>
+      <div class="example-grid">
+        @for (example of examples; track example.label) {
+          <button type="button" class="chip" (click)="ask(example.question)">
+            <span class="chip-icon"><app-icon [name]="example.icon" /></span>
+            <span class="chip-label" dir="auto">{{ example.label }}</span>
+            <span class="chip-question" dir="auto">{{ example.question }}</span>
+          </button>
+        }
+      </div>
+    </section>
+
+    <section class="features" aria-label="Ce que fait Mizen">
+      @for (feature of features; track feature.title) {
+        <div class="feature">
+          <span class="feature-icon"><app-icon [name]="feature.icon" /></span>
+          <div>
+            <h3>{{ feature.title }}</h3>
+            <p>{{ feature.text }}</p>
+          </div>
+        </div>
       }
     </section>
   }
 
   @if (error(); as message) {
-    <p class="error" role="alert">{{ message }}</p>
+    <p class="error" role="alert"><app-icon name="info" /> <span>{{ message }}</span></p>
   }
 
   @if (loading()) {
-    <p class="loading" role="status">Recherche dans les articles et rédaction de la réponse…</p>
+    <div class="loading" role="status">
+      <span class="loading-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      Recherche dans les articles et rédaction de la réponse…
+    </div>
   }
 
   @if (asked() && !loading() && !error()) {
@@ -97,7 +141,7 @@
       }
 
       @if (cited().length) {
-        <h2>Articles cités</h2>
+        <h2><app-icon name="document" /> Articles cités</h2>
         @for (source of cited(); track source.number) {
           <ng-container *ngTemplateOutlet="card; context: { source: source }" />
         }
@@ -110,6 +154,7 @@
       }
 
       <p class="disclaimer">
+        <app-icon name="info" />
         Information juridique issue de textes publics, pas un conseil juridique. Vérifiez toujours le texte officiel
         (JORT).
       </p>
@@ -120,6 +165,7 @@
 <ng-template #card let-source="source">
   <details class="source" [class.highlight]="highlighted() === source.number" [id]="'source-' + source.number">
     <summary>
+      <app-icon class="chevron" name="chevron" />
       <span class="number">{{ source.number }}</span>
       <span class="reference" dir="auto">{{ source.reference }}</span>
       <span class="meta">{{ languageName(source) }} · {{ source.score }}</span>
